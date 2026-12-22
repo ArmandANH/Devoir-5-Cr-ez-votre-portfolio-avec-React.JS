@@ -1,12 +1,12 @@
-// Sélection des éléments du DOM
+// Sélection des éléments du formulaire
 const form = document.querySelector("#comment-form");
 const nameInput = document.querySelector("#name-input");
 const commentInput = document.querySelector("#comment-input");
-const errorMessage = document.querySelector("#error-message");
-const commentsList = document.querySelector("#comments-list");
-const emptyMessage = document.querySelector("#empty-message");
 
-// Mettre à jour le message "aucun commentaire"
+//Affiche la liste des commentaires
+const commentsList = document.querySelector("#comments-list");
+// Rénitialise les champs à remplir 
+const emptyMessage = document.querySelector("#empty-message");
 function updateEmptyMessage() {
   if (commentsList.children.length === 0) {
     emptyMessage.style.display = "block";
@@ -15,17 +15,6 @@ function updateEmptyMessage() {
   }
 }
 
-// Afficher un message d'erreur sous le formulaire
-function showError(message) {
-  errorMessage.textContent = message;
-  errorMessage.classList.add("visible");
-}
-
-// Masquer le message d'erreur
-function hideError() {
-  errorMessage.textContent = "";
-  errorMessage.classList.remove("visible");
-}
 
 // Créer une carte commentaire (nom, texte, bouton Supprimer)
 function createCommentCard(author, text) {
@@ -43,7 +32,7 @@ function createCommentCard(author, text) {
   const deleteButton = document.createElement("button");
   deleteButton.type = "button";
   deleteButton.className = "btn-delete";
-  deleteButton.textContent = "Supprimer";
+  deleteButton.textContent = "🗑️Supprimer";
   deleteButton.addEventListener("click", function () {
     card.remove();
     updateEmptyMessage();
@@ -56,7 +45,21 @@ function createCommentCard(author, text) {
   return card;
 }
 
-// Gérer la soumission du formulaire
+//selection du message erreur
+const errorMessage = document.querySelector("#error-message");
+
+// Afficher un message d'erreur sous le formulaire
+function showError(message) {
+  errorMessage.textContent = message;
+  errorMessage.classList.add("visible");
+}
+// Masquer le message d'erreur
+function hideError() {
+  errorMessage.textContent = "";
+  errorMessage.classList.remove("visible");
+}
+
+//Verification des prerequis
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
